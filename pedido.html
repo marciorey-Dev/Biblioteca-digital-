@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido de livro</title>
+    <link rel="stylesheet" href="CSS/estilo.css">
+</head>
+<body>
+    <input type="checkbox" id="menu-recolher" class="menu-check">
+    <aside class="sidebar">
+        <label for="menu-recolher" class="menu-botao" title="Recolher ou abrir o menu">&#9776;</label>
+        <div class="logo">
+        <img class="logo" src="imagens/logo.png">
+        <h1 class="logo">Biblioteca Digital Huambo</h1>
+        </div>
+        
+
+        <hr>
+
+        <nav aria-label="Navegação principal">
+                <a href="index.html">
+                <span><img class="icone" src="imagens/home.png"></span>Início</a>
+                <a href="catalogo.html">
+                <span><img class="icone" src="imagens/book1.png"></span>Catálogo</a>
+                <a href="sobre.html">
+                <span><img class="icone" src="imagens/about.png"></span>Sobre</a>
+                <a href="entrar.html">
+                <span><img class="login-button" src="imagens/user.png"></span>Conta</a>
+        </nav>
+    </aside>
+    <div class="page-container">
+    <header id="inicio">
+        <h2>Pedido de empréstimo</h2>
+        <p>Confirme os seus dados e escolha por quantos dias fica com o livro.</p>
+    </header>
+
+    <main class="pedido">
+
+        <!-- 1. FORMULÁRIO -->
+        <section class="user-card" id="cartao-pedido">
+            <div>
+                <div class="titulo-form">
+                    <p class="etiqueta">Livro selecionado</p>
+                    <h2 class="titulo-livro" id="titulo-livro"></h2>
+                </div>
+
+                <form id="formulario">
+
+                    <h3 class="bloco-titulo">Os seus dados</h3>
+
+                    <div class="campo">
+                        <label class="text-card-2" for="email">E-mail:</label>
+                        <input type="email" id="email" name="email" autocomplete="email" placeholder="Digite o seu e-mail" required>
+                    </div>
+
+                    <div class="campo">
+                        <label class="text-card-2" for="nome">Nome:</label>
+                        <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Ex: Ana Maria de Sousa" required>
+                    </div>
+
+                    <div class="campo">
+                        <label class="text-card-2" for="endereco">Morada:</label>
+                        <input type="text" id="endereco" name="morada" autocomplete="street-address" placeholder="Rua, bairro e cidade" required>
+                    </div>
+
+                    <div class="campo">
+                        <label class="text-card-2" for="telefone">Número de telefone:</label>
+                        <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="Ex: 923 000 000" required>
+                    </div>
+
+                    <h3 class="bloco-titulo">Período do empréstimo</h3>
+
+                    <div class="periodo">
+                        <div class="periodo-topo">
+                            <label class="text-card-2" for="dias">Por quantos dias?</label>
+                            <output id="dias-valor" class="dias-valor" for="dias">7 dias</output>
+                        </div>
+
+                        <input type="range" id="dias" name="dias" min="1" max="30" step="1" value="7">
+
+                        <div class="periodo-escala">
+                            <span>1 dia</span>
+                            <span>30 dias</span>
+                        </div>
+
+                        <div class="periodo-datas">
+                            <p class="text-card-1">Início<strong id="data-inicio"></strong></p>
+                            <p class="text-card-1">Devolução prevista<strong id="data-devolucao"></strong></p>
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button class="confirm-button" type="submit" id="confirmar-emprestimo">Confirmar empréstimo</button>
+                    </div>
+
+                    <p id="mensagem" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- 2. COMPROVATIVO (aparece depois de confirmar) -->
+        <section class="user-card" id="comprovativo" hidden>
+            <div>
+                <div class="talao-topo">
+                    <h2>Biblioteca Digital Huambo</h2>
+                    <p>Comprovativo de empréstimo</p>
+                </div>
+
+                <h3 class="bloco-titulo">Leitor</h3>
+                <dl class="talao-dados">
+                    <dt>Nome</dt>     <dd id="comprovativo-nome"></dd>
+                    <dt>E-mail</dt>   <dd id="comprovativo-email"></dd>
+                    <dt>Morada</dt>   <dd id="comprovativo-morada"></dd>
+                    <dt>Telefone</dt> <dd id="comprovativo-telefone"></dd>
+                </dl>
+
+                <h3 class="bloco-titulo">Empréstimo</h3>
+                <dl class="talao-dados">
+                    <dt>Livro</dt>             <dd id="comprovativo-livro"></dd>
+                    <dt>Data do pedido</dt>    <dd id="comprovativo-pedido"></dd>
+                    <dt>Início</dt>            <dd id="comprovativo-inicio"></dd>
+                    <dt>Prazo</dt>             <dd id="comprovativo-prazo"></dd>
+                    <dt>Devolução prevista</dt><dd id="comprovativo-devolucao"></dd>
+                </dl>
+
+                <p class="talao-aviso">Pedido realizado com sucesso! Obrigado por utilizar a Biblioteca Digital Huambo.</p>
+
+                <div class="acoes-talao">
+                    <button type="button" id="guardar-pdf" class="confirm-button">Guardar como PDF</button>
+                    <button type="button" id="imprimir" class="botao-secundario">Imprimir comprovativo</button>
+                    <a href="index.html" class="botao-secundario">Voltar ao início</a>
+                </div>
+                <p class="acoes-talao-dica">Para guardar em PDF, escolha “Guardar como PDF” como impressora na janela que abrir.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Biblioteca Digital Huambo</p>
+    </footer>
+    </div>
+
+    <script src="JS/pedido.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biblioteca Digital</title>
+    <link rel="stylesheet" href="CSS/estilo.css">
+  </head>
+  <body>
+    <aside class="left-side">
+      <div class="logo-title">
+        <img src="imagens/logo.png" alt="Logotipo da Biblioteca">
+        <h2>Biblioteca Digital Huambo</h2>
+      </div>
+
+      <div class="side-words">
+        <h2 class="lema">Conhecimento</h2>
+        <h3 class="lema">ao seu alcance</h3>
+        <pre>Aceda ao acervo completo, pesquise obras e acompanhe 
+os seus empréstimos na plataforma</pre>
+      </div>
+
+      <div class="final-aside">
+        <img class="books" src="imagens/books.png" alt="Estante de Livros">
+        <p class="foot">@2026 Sistema de Gestão de Biblioteca Digital</p>
+      </div>
+    </aside>
+
+    <div class="right-side">
+      <nav class="catalogo-link">
+        <a class="catalogo-link" href="index.html">Exibir Catálogo</a>
+      </nav>
+
+      <main>
+        <section class="user-card">
+
+          <nav class="login-singin">
+            <p>Entrar</p>
+            <a href="cadastro.html">Cadastrar</a>
+          </nav>
+
+          <div>
+            <h1>Bem-Vindo de Volta</h1>
+            <p class="text-card-1">Introduza o seu e-mail e
+               palavra-passe para aceder à
+               sua conta</p>
+
+            <form id="form-login" class="form">
+              <label class="text-card-2" for="email">E-mail:</label>
+              <input type="email" id="email" name="email" placeholder="Digite o seu e-mail aqui" required>
+
+              <label class="text-card-2" for="senha">Palavra-Passe:</label>
+              <input type="password" id="senha" name="senha" placeholder="Digite aqui a sua senha" required>
+
+              <div class="check-area">
+                <input type="checkbox" id="manter" name="manter" checked>
+                <label class="text-card-1" for="manter">Manter Sessão iniciada neste Navegador</label>
+              </div>
+
+              <button class="confirm-button" type="submit">Entrar</button>
+
+              <div class="text-card-3">
+                <hr>
+                <p class="text-card-3">Ainda não tens Acesso?<a href="cadastro.html"> Crie uma Conta</a></p>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+<script src="JS/entrar.js"></script>
+  </body>
+</html>

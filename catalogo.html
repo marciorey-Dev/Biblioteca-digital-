@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/estilo.css">
+    <title>Catálogo - Biblioteca Digital</title>
+</head>
+<body>
+    <input type="checkbox" id="menu-recolher" class="menu-check">
+    <aside class="sidebar">
+        <label for="menu-recolher" class="menu-botao" title="Recolher ou abrir o menu">&#9776;</label>
+        <div class="logo">
+        <img class="logo" src="imagens/logo.png">
+        <h1 class="logo">Biblioteca Digital Huambo</h1>
+        </div>
+
+        <hr>
+
+        <nav aria-label="Navegação principal">
+                <a href="index.html">
+                <span><img class="icone" src="imagens/home.png"></span>Início</a>
+                <a href="catalogo.html" class="active">
+                <span><img class="icone" src="imagens/book1.png"></span>Catálogo</a>
+                <a href="sobre.html">
+                <span><img class="icone" src="imagens/about.png"></span>Sobre</a>
+                <a href="entrar.html">
+                <span><img class="login-button" src="imagens/user.png"></span>Conta</a>
+        </nav>
+    </aside>
+    <div class="page-container">
+    <header id="inicio">
+        <h2>Catálogo</h2>
+        <p>Pesquise e filtre as obras da nossa biblioteca.</p>
+    </header>
+    <main>
+        <section id="catalogo">
+
+            <form class="pesquisa" id="form-busca" role="search">
+                <input type="search" id="busca" name="q" list="titulos" placeholder="Pesquisar por título, autor ou categoria..." aria-label="Pesquisar livro" autocomplete="off">
+            </form>
+            <datalist id="titulos"></datalist>
+
+            <!-- As pílulas são criadas pelo livros.js -->
+            <div class="pilulas" id="pilulas"></div>
+
+            <div id="lista-livros" class="grade-livros"></div>
+
+            <p id="sem-resultados" class="sem-resultados" hidden>Nenhum livro encontrado.</p>
+        </section>
+    </main>
+    <footer>
+        <p>Biblioteca Digital Huambo</p>
+    </footer>
+    </div>
+    <!-- Janela de livro indisponível -->
+    <div id="modal-indisponivel" class="modal-conta" hidden>
+        <div class="modal-conteudo">
+            <button id="fechar-indisponivel" class="fechar-modal" type="button" aria-label="Fechar">&times;</button>
+
+            <h2>Biblioteca Digital Huambo</h2>
+            <h3>Livro indisponível!</h3>
+
+            <p>Pedimos desculpa, mas este livro encontra-se indisponível neste momento.</p>
+            <p>Consulte novamente o nosso catálogo mais tarde.</p>
+
+            <button id="confirmar-indisponivel" class="confirm-button" type="button">Entendi</button>
+        </div>
+    </div>
+
+    <script src="JS/livros.js"></script>
+</body>
+</html>

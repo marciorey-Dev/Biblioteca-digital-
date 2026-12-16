@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/estilo.css">
+    <title>Biblioteca Digital</title>
+</head>
+<body>
+    <input type="checkbox" id="menu-recolher" class="menu-check">
+    <aside class="sidebar">
+        <label for="menu-recolher" class="menu-botao" title="Recolher ou abrir o menu"><img class="icone" src="imagens/menu.png" alt="Menu"></label>
+        <div class="logo">
+            <img class="logo" src="imagens/logo.png" alt="Logótipo da Biblioteca Digital Huambo">
+            <h1 class="logo">Biblioteca Digital Huambo</h1>
+        </div>
+
+        <hr>
+
+        <nav aria-label="Navegação principal">
+            <a href="index.html" class="active">
+                <span><img class="icone" src="imagens/home.png" alt=""></span>Início
+            </a>
+            <a href="catalogo.html">
+                <span><img class="icone" src="imagens/book1.png" alt=""></span>Catálogo
+            </a>
+            <a href="sobre.html">
+                <span><img class="icone" src="imagens/about.png" alt=""></span>Sobre
+            </a>
+            <a href="entrar.html">
+                <span><img class="login-button" src="imagens/user.png" alt=""></span>Conta
+            </a>
+        </nav>
+    </aside>
+
+    <div class="page-container">
+        <header id="inicio">
+            <h2>Bem-vindo à Biblioteca Digital</h2>
+            <p>Explore os recursos disponíveis na nossa biblioteca.</p>
+        </header>
+
+        <main>
+            <section id="catalogo">
+                <h2 class="titulo-secao">Melhores títulos</h2>
+                <div id="lista-livros" class="grade-livros" data-limite="8">
+                </div>
+                <a class="botao-secundario ver-mais" href="catalogo.html">Ver catálogo completo</a>
+            </section>
+        </main>
+
+        <footer>
+            <p>Biblioteca Digital Huambo</p>
+        </footer>
+    </div>
+
+    <!-- Janela de livro indisponível -->
+    <div id="modal-indisponivel" class="modal-conta" hidden>
+        <div class="modal-conteudo">
+            <button id="fechar-indisponivel" class="fechar-modal" type="button" aria-label="Fechar">&times;</button>
+
+            <h2>Biblioteca Digital Huambo</h2>
+            <h3>Livro indisponível!</h3>
+
+            <p>Pedimos desculpa, mas este livro encontra-se indisponível neste momento.</p>
+            <p>Consulte novamente o nosso catálogo mais tarde.</p>
+
+            <button id="confirmar-indisponivel" class="confirm-button" type="button">Entendi</button>
+        </div>
+    </div>
+
+    <script src="JS/livros.js"></script>
+</body>
+</html>

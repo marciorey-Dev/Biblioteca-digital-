@@ -1,0 +1,1221 @@
+/* ==========================================================
+   ESTILO DA BIBLIOTECA DIGITAL HUAMBO
+   Um único arquivo CSS para todas as páginas do site.
+   Primeiro vem a parte geral (catálogo), depois a parte da
+   tela de entrar e de cadastro.
+   ========================================================== */
+
+
+/* ==========================================================
+   PALETA DO SITE
+   Todas as cores moram aqui. Para mudar o visual do site inteiro,
+   mudem só estes valores: o resto do arquivo usa var(--nome).
+   - Azuis: do mais escuro (900) ao mais claro (50), sempre a mesma
+     família da barra lateral e do cabeçalho.
+   - Azul 600 é a cor de AÇÃO (botões, item marcado); 500 é o hover.
+   - Texto, bordas e fundo dos campos também são azuis acinzentados,
+     em vez de cinza puro, para combinar com o resto.
+   - Verde e vermelho só para "disponível" e "indisponível"/erro.
+   ========================================================== */
+:root{
+    --azul-900: #082849;
+    --azul-800: #0c3968;
+    --azul-700: #15538e;
+    --azul-600: #1360b7;
+    --azul-500: #296fc0;
+    --azul-300: #96b9e1;
+    --azul-200: #dce6f2;
+    --azul-100: #e2ecfb;
+    --azul-50:  #f3f6fb;
+    --branco:   #ffffff;
+
+    --texto:       #17243b;
+    --texto-suave: #5b7089;
+    --borda:       #b9cde6;
+    --campo:       #f3f7fd;
+
+    --ok:         #1f7a45;
+    --ok-fundo:   #e6f6ec;
+    --erro:       #b3261e;
+    --erro-fundo: #fdecea;
+
+    --sombra: 0 6px 20px rgba(8, 40, 73, 0.12);
+}
+
+
+
+/* O body é a caixa que envolve a página inteira.
+   Defini a fonte e a cor do texto aqui para todo o site herdar.
+   Coloquei display: flex para que os filhos diretos do body
+   (na tela de login, a barra azul e a coluna do formulário)
+   fiquem lado a lado em vez de um embaixo do outro.
+   O min-height: 100vh faz a página ocupar pelo menos a altura
+   inteira da tela (vh = 1% da altura da tela), e o margin: 0
+   tira a margem padrão do navegador. */
+body{
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--texto);
+  background: var(--azul-100);
+  display: flex;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Container da página do catálogo. Com flex: 1 ele ocupa o espaço
+   que sobrar ao lado da sidebar, e com flex-direction: column os
+   itens dentro dele (header, main, footer) ficam empilhados. */
+.page-container{
+    flex: 1;
+    display: flex;
+    flex-direction:column;
+    min-height: 100vh;
+}
+
+/* Cabeçalho do site com fundo em degradê azul, da esquerda para
+   a direita (90deg). O position: relative e o overflow: hidden
+   servem para prender a imagem de fundo (pseudo-elemento abaixo)
+   dentro do cabeçalho, sem ela vazar para fora. */
+header{
+ background: linear-gradient(90deg, var(--azul-700) 60%, var(--azul-800) 80%, var(--azul-900) 100%);
+    position: relative;
+    overflow: hidden;
+    color: var(--azul-200);
+    padding: 10px 20px;
+}
+
+/* O ::before cria um elemento "invisível" dentro do header, que uso
+   só para colocar a imagem dos livros no fundo. O inset: 0 estica
+   ele para cobrir o cabeçalho todo, e a opacity: 0.2 deixa a imagem
+   bem clarinha para não atrapalhar a leitura do texto. */
+header::before{
+    inset: 0;
+    content: "";
+    position: absolute;
+
+    background-image: url("../imagens/books.png");
+    background-size: auto 100%;
+    opacity: 0.2;}
+
+/* Tudo que está dentro do header precisa ficar na frente da
+   imagem de fundo, por isso o z-index: 1. */
+header >*{position: relative;  z-index: 1;}
+
+/* O main cresce (flex: 1) para empurrar o rodapé para o final
+   da página. */
+main{
+    flex: 1;
+}
+
+/* Tamanho e alinhamento do logotipo do cabeçalho. */
+.logo{
+    display:flex;
+    align-items: center;
+    gap: 12px;
+    width: 40px;
+    height: 40px;
+    font-size: 15px;
+
+}
+
+/* Linha horizontal: tirei a borda padrão e fiz uma linha fina
+   de 2px na cor azul clara. */
+hr{
+    border: none;
+    height: 2px;
+    background-color: var(--azul-300);
+    margin-top: 30px;
+}
+
+
+/* Menu lateral do catálogo, com fundo em degradê vertical (180deg).
+   O box-sizing: border-box faz o padding ficar dentro da largura
+   total, em vez de aumentar a caixa.
+   Para a barra acompanhar a rolagem da página:
+   - position: sticky + top: 0 grudam a barra no topo da tela
+     quando a página desce;
+   - align-self: flex-start impede o body (flex) de esticar a barra
+     até o fim da página; sem isso ela não teria por onde "andar";
+   - height: 100vh (e 100dvh, que no celular desconta a barra do
+     navegador) dá a ela a altura da tela;
+   - overflow-y: auto cria uma rolagem própria se o menu for maior
+     que a tela (celular deitado, por exemplo). */
+.sidebar{
+    width: auto;
+    height: 100vh;
+    height: 100dvh;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    overflow-y: auto;
+    background: linear-gradient(180deg, var(--azul-700) 10%, var(--azul-800) 64%, var(--azul-900) 100%);
+    color: var(--azul-50);
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Os links do menu ficam um embaixo do outro, com 10px de espaço
+   entre eles. */
+.sidebar nav{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Cada link do menu: ícone e texto lado a lado e alinhados no meio.
+   Tirei o sublinhado, arredondei os cantos e coloquei uma transição
+   de 0.3s para a mudança de cor ao passar o mouse ficar suave. */
+.sidebar a{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--azul-200); 
+    text-decoration: none;
+    
+    padding: 5px;
+    border-radius: 8px;
+
+    transition: 0.3s;
+}
+
+/* Quando o mouse passa por cima do link, o fundo fica azul mais
+   forte e o texto fica branco. */
+.sidebar a:hover{
+    background-color: var(--azul-500);
+    color: white;
+}
+
+/* Tamanho dos ícones do menu. */
+.icone{
+    height: 30px;
+}
+
+.login-button{
+    margin-top: auto;
+    height: 30px;
+}
+
+/* Caixa branca do catálogo de livros, com cantos arredondados e
+   um espaço por dentro (padding) e por fora (margin).
+   Atenção: "display: flexbox" não existe no CSS, então o navegador
+   ignora essa linha. O correto seria "display: flex". Deixei como
+   está para não mudar o visual do catálogo. */
+.catalogo-livros{
+    background-color: var(--branco);
+    border-radius: 10px;
+    padding: 10px;
+    margin: 10px;
+
+    display:flexbox;
+    justify-content: center;
+    align-items: center;
+}
+
+.catalogo-livros h2{
+    padding: 10px 60px;
+
+}
+
+/* Rodapé com fundo azul escuro. O margin-top: auto o empurra para
+   o final da página, e o texto dentro dele é centralizado. */
+footer{
+    width: auto;
+    background: var(--azul-900);
+    color: var(--azul-50);             
+    margin-top: auto;
+    padding: 0px;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/*========================================================================
+                CATALOGO DE LIVROS
+=========================================================================*/
+
+#catalogo{
+    margin: 10px;
+}
+.grade-livros{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin-top: 16px;
+}
+ 
+.livro{
+    display: flex;
+    flex-direction: column;
+    background-color: var(--azul-50);
+    border: 1px solid var(--azul-200);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+ 
+.livro:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(8, 40, 73, 0.18);
+}
+ 
+.livro-capa{
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background-color: var(--azul-200);
+}
+ 
+.livro-info{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px; 
+    padding: 12px;
+}
+ 
+.livro-titulo{
+    margin: 0;
+    font-size: 16px;
+    color: var(--azul-800);
+}
+ 
+.livro-autor{
+    margin: 0;
+    font-size: 14px;
+}
+ 
+.livro-categoria{
+    font-size: 12px;
+    color: var(--azul-700);
+    background-color: var(--azul-200);
+    padding: 3px 8px;
+    border-radius: 999px;
+}
+
+.livro-status{
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 999px;
+}
+ 
+.livro-status.disponivel{
+    color: var(--ok);
+    background-color: var(--ok-fundo);
+}
+ 
+.livro-status.indisponivel{
+    color: var(--erro);
+    background-color: var(--erro-fundo);
+}
+ 
+.livro.indisponivel .livro-capa{
+    filter: grayscale(1);
+    opacity: 0.7;
+}
+
+
+/* ==========================================================
+   TELAS DE ENTRAR E CADASTRO
+   As duas páginas usam exatamente o mesmo CSS, porque têm a mesma
+   estrutura: uma barra azul à esquerda e o formulário à direita.
+   ========================================================== */
+
+
+/* ---------- BARRA AZUL DA ESQUERDA ---------- */
+
+/* A barra azul ocupa 40% da largura da tela. Coloquei box-sizing:
+   border-box para os 60px de padding das laterais ficarem dentro
+   desses 40% e não aumentarem a barra. Ela é uma coluna (flex com
+   flex-direction: column): logo em cima, textos no meio e a
+   imagem dos livros embaixo. A altura total ela pega sozinha,
+   porque o flex do body estica todos os filhos até o final da tela. */
+.left-side{
+    width: 40%;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, var(--azul-700) 10%, var(--azul-800) 40%, var(--azul-900) 100%);
+    color: var(--azul-50);
+    padding: 20px 30px;
+
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+    overflow: hidden;
+
+}
+
+/* Link para explorar o catalogo do site
+.catalogo-link deixou uma margem extrema do lado esquerdo da nav
+.catalogo-link a muda a cor, tira o traçado e afasta um pouco o texto e adiciona uma animação de 0.3 segundos
+.catalogo-link a:hover cria o efeito de ao passar o mouse a area seja destacada */
+.catalogo-link {
+    margin-left: auto;
+}
+
+.catalogo-link a{
+     color: var(--azul-800);
+     text-decoration: none;
+     padding: 10px;
+     transition: 0.3s;
+}
+
+.catalogo-link a:hover{
+    background-color: var(--azul-600);
+    border-radius: 10px;
+    color: white;
+}
+
+
+/* Linha do logotipo com o nome da biblioteca. O flex coloca a
+   imagem e o texto lado a lado, o align-items: center alinha os
+   dois no meio e o gap deixa 8px de espaço entre eles. */
+.logo-title{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* A imagem do logotipo tem 50px de altura. */
+.logo-title img{
+    height: 50px;
+}
+
+/* No título eu tirei a margem padrão do h2 para ele ficar bem
+   alinhado com a imagem. */
+.logo-title h2{
+    margin: 0;
+    font-size: 20px;
+}
+
+/* Classe para os textos "Conhecimento" e "ao seu alcance"
+   ficarem coladinhos, sem espaço entre eles. */
+.lema{
+    padding: 0px;
+    margin: 0px;
+}
+
+/* Imagem da estante de livros, com altura de 120px e meio
+   transparente (opacity 0.5 = 50%). */
+.books{
+    height: 120px;
+    opacity: 0.5;
+}
+
+/* Bloco dos textos de boas-vindas, afastado 50px do logotipo. */
+.side-words{
+    margin-top: 50px;
+}
+
+/* "Conhecimento" em letra grande. */
+.side-words h2{
+    font-size: 40px;
+}
+
+/* "ao seu alcance" em azul claro e um pouco menor. */
+.side-words h3{
+    font-size: 30px;
+    color: var(--azul-300);
+}
+
+/* A tag pre mantém as quebras de linha exatamente como escrevi no
+   HTML, mas ela usa por padrão uma fonte de máquina de escrever.
+   Por isso troquei a fonte para a mesma do resto do site e deixei
+   o texto pequeno e azul claro. */
+.side-words pre{
+    font-family:"Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+    color:var(--azul-300);
+}
+
+/* Bloco do final da barra (imagem dos livros e copyright).
+   O margin-top: auto empurra tudo para baixo, porque a barra é
+   uma coluna flex e a margem automática usa todo o espaço livre. */
+.final-aside{
+    margin-top: auto;
+}
+
+/* Texto pequeno do copyright. */
+.foot{
+    margin: 0px;
+    color: var(--azul-300);
+    font-size: 10px;
+    padding-left: 10px;
+}
+
+
+/* ---------- COLUNA DA DIREITA ---------- */
+
+/* Essa é a parte onde fica o formulário. Com flex: 1 ela ocupa
+   todo o espaço que a barra azul deixou livre, e como é uma coluna
+   flex, o link do catálogo fica em cima e o cartão embaixo dele. */
+.right-side{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* O link "Exibir Catálogo" fica no canto de cima, com 20px de
+   espaço ao redor. */
+.right-side > nav{
+    padding: 20px;
+}
+
+/* O main serve só para centralizar o cartão: o justify-content:
+   center coloca o cartão no meio da largura, e o align-items:
+   flex-start deixa ele encostado no topo. O padding lateral
+   garante que o cartão não cole nas bordas em telas pequenas.
+   O main.pedido (tela de pedido de livro) usa a mesma regra. */
+.right-side main,
+main.pedido{
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 20px;
+}
+
+
+/* ---------- CARTÃO BRANCO DO FORMULÁRIO ---------- */
+
+/* O cartão é uma caixa branca de cantos arredondados. Ele ocupa
+   100% do espaço disponível, mas o max-width: 400px impede que ele
+   fique maior que 400px em telas grandes. O margin-top: 8vh deixa
+   um espaço em cima proporcional à altura da tela. Por dentro, ele
+   é uma coluna flex com tudo centralizado. */
+.user-card{
+    background-color: var(--branco);
+    border-radius: 10px;
+
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+    padding: 15px;
+    margin-top: 8vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin: 15px;
+}
+
+.user-card h1{
+     text-align: center;
+}
+
+/* A div que fica dentro do cartão (com o título e o formulário)
+   ocupa toda a largura do cartão. O ">" quer dizer que a regra vale
+   só para a div que é filha direta do cartão. */
+.user-card > div{
+    width: 100%;
+}
+
+/* O formulário é uma coluna flex, então cada label e cada campo
+   ficam um embaixo do outro. */
+.user-card form{
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* As abas "Entrar | Cadastrar" ficam dentro de uma barra cinza
+   clarinha, com 90% da largura do cartão. O space-between separa
+   as duas abas, uma de cada lado. */
+.login-singin{
+    background-color: var(--azul-200);
+    margin: 5px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* A aba da página em que a pessoa está é um parágrafo (p). Ele
+   ganha fundo branco e texto azul, cada aba ocupa metade da barra
+   (50%) e o margin deixa uma bordinha cinza em volta. */
+.login-singin p{
+    color:var(--azul-500);
+    background-color: var(--branco);
+    padding: 5px;
+    width: 50%;
+    border: none;
+    border-radius: 8px;
+    margin: 4px;
+}
+
+
+/* A outra aba é um link (a), que leva para a outra página. Ela
+   fica sem fundo, com texto cinza e sem sublinhado, também com
+   metade da barra. */
+.login-singin a{
+    width: 50%;
+    padding: 5px;
+    text-decoration: none;
+    color: var(--texto-suave);
+    transition: 0.3s;
+    margin: 4px;
+}
+
+/* Aqui aplicando a animação ao passar o mouse no link para entrar/cadastro*/
+.login-singin a:hover{
+    color:var(--azul-500);
+    background-color: var(--branco);
+    border-radius: 8px;
+}
+
+/* O título do cartão fica sem margem embaixo, para ficar mais perto
+   do texto de explicação. */
+.user-card h1{
+    margin-bottom: 0px;
+}
+
+/* Texto pequeno de explicação (12px), sem margem. */
+.text-card-1{
+    margin: 0px;
+    font-size: 12px;
+}
+
+/* Texto das labels, ou seja, os nomes dos campos (E-mail, senha...).
+   O display: block faz cada label ocupar a linha toda, ficando em
+   cima do campo mesmo fora de um formulário flex (como nas datas
+   do pedido de livro). */
+.text-card-2{
+    display: block;
+    font-size: 13px;
+    padding: 5px;
+}
+
+/* Estilo dos campos de preencher. Como os três tipos (texto, e-mail
+   e senha) têm o mesmo visual, juntei os seletores com vírgula e
+   escrevi o estilo uma vez só: borda cinza fina, fundo bem claro e
+   cantos arredondados. */
+input[type="text"],input[type="email"],input[type="password"],
+input[type="tel"],input[type="search"],input[type="date"]{
+    padding: 10px;
+    border:1px solid var(--borda);
+    background-color: var(--campo) ;
+    border-radius: 8px;
+
+}
+
+/* Linha da caixinha "Manter sessão iniciada". Fica em linha
+   (flex), com a caixinha e o texto alinhados no meio e 6px de
+   espaço entre eles. */
+.check-area{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 50px;
+}
+
+/* Agrupa os botões do cadastro em coluna, com 8px de espaço
+   entre eles e um espaço em cima para separar dos campos. */
+.form-buttons{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* Botão principal azul, com texto branco e cantos arredondados.
+   O cursor: pointer troca o mouse para a mãozinha, e a transição
+   deixa a mudança de cor suave. */
+.confirm-button{
+    background-color: var(--azul-600);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    padding: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Ao passar o mouse, o botão fica num azul mais claro. */
+.confirm-button:hover{
+    background-color: var(--azul-500);
+}
+
+
+/* Texto de baixo do formulário ("Ainda não tens acesso?" e
+   "Já possui registro?"), pequeno e centralizado. */
+.text-card-3{
+    text-align: center;
+    margin: 0px;
+    font-size: 12px;
+    padding: 5px;
+}
+
+/* Os links desse texto ficam azuis e sem sublinhado. */
+.text-card-3 a{
+    text-decoration: none;
+    color:var(--azul-500);
+}
+
+
+/* ==========================================================
+   BARRA LATERAL RECOLHÍVEL (sem JavaScript)
+   Truque: uma caixinha (checkbox) escondida guarda o estado.
+   O botão ☰ é um label ligado a ela. Quando ela está marcada
+   (:checked), o CSS encolhe a barra e deixa só os ícones.
+   O "~" significa "irmão que vem depois", por isso a caixinha
+   precisa estar no HTML logo antes do <aside>.
+   ========================================================== */
+
+/* Esconde a caixinha sem tirá-la da página. */
+.menu-check{
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Botão ☰ no topo da barra. */
+.menu-botao{
+    display: block;
+    width: fit-content;
+    font-size: 26px;
+    padding: 5px 8px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-botao:hover{
+    background-color: var(--azul-500);
+}
+
+/* Menu recolhido: o nome da biblioteca some e o texto dos links
+   fica com tamanho 0 (os ícones são imagens, então continuam). */
+.menu-check:checked ~ .sidebar h1{
+    display: none;
+}
+
+.menu-check:checked ~ .sidebar a{
+    font-size: 0;
+    gap: 0;
+}
+
+
+/* ==========================================================
+   CELULAR: telas de entrar e cadastro
+   Em telas de até 768px de largura a barra azul some e o
+   formulário ocupa a tela toda.
+   ========================================================== */
+@media (max-width: 768px){
+    .left-side{
+        display: none;
+    }
+}
+
+
+/* ==========================================================
+   TELA DE PEDIDO DE LIVRO (main.pedido): campos em duas colunas
+   ========================================================== */
+
+/* O cartão do pedido precisa de mais largura que o do login (400px)
+   para caber duas colunas. */
+.pedido .user-card{
+    max-width: 700px;
+}
+
+/* O formulário vira uma grade (grid) de duas colunas de tamanho
+   igual (1fr 1fr), com 10px entre linhas e 20px entre colunas.
+   O width: 100% é porque aqui o form fica direto dentro do cartão
+   (no login ele fica dentro de uma div com 100%). Esta regra vem
+   depois de ".user-card form", por isso ela vence a coluna flex. */
+.pedido form{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+    width: 100%;
+}
+
+/* Cada campo (label + input) é uma coluna flex, como o formulário
+   do login: o label em cima e o input esticado embaixo. */
+.campo{
+    display: flex;
+    flex-direction: column;
+}
+
+/* Botões, dados do empréstimo e mensagem ocupam as duas colunas
+   (da linha 1 até a última). */
+.pedido .form-buttons,
+.pedido #mensagem{
+    grid-column: 1 / -1;
+}
+
+/* No celular as duas colunas ficam apertadas: volta para uma só. */
+@media (max-width: 768px){
+    .pedido form{
+        grid-template-columns: 1fr;
+    }
+}
+/* Configuração do comprovativo para impressão */
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    #comprovativo,
+    #comprovativo * {
+        visibility: visible;
+    }
+
+    #comprovativo {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 25px;
+        box-sizing: border-box;
+        background: white;
+        color: black;
+        box-shadow: none;
+        margin: 0;
+        max-width: none;
+    }
+
+    .acoes-talao,
+    .acoes-talao-dica {
+        display: none !important;
+    }
+
+}
+
+
+/* Cartão de Acesso */
+.book-card{
+    height: 100px;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding:  0% 35%;
+    box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   AJUSTES GERAIS (valem para o site todo)
+   ========================================================== */
+
+/* O atributo hidden do HTML esconde o elemento, mas qualquer regra
+   com "display" (flex, grid...) o desfaz. Esta linha garante que
+   hidden sempre esconde, em qualquer classe. */
+[hidden]{
+    display: none !important;
+}
+
+/* O padding e a borda dos campos ficam DENTRO da largura deles
+   (border-box); sem isso, os campos passam alguns pixels da caixa. */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="search"],
+input[type="date"]{
+    box-sizing: border-box;
+}
+
+/* Botões usam a mesma fonte do resto do site. */
+button{
+    font-family: inherit;
+}
+
+/* Contorno azul claro ao navegar pelo teclado (Tab) e campo
+   ganhando destaque azul quando está selecionado. */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+.menu-check:focus-visible ~ .sidebar .menu-botao{
+    outline: 3px solid var(--azul-300);
+    outline-offset: 2px;
+}
+
+input:focus{
+    border-color: var(--azul-600);
+}
+
+/* Cartões brancos ganham uma sombra suave para descolar do fundo. */
+.user-card,
+.catalogo-livros{
+    box-shadow: var(--sombra);
+}
+
+/* Botão desativado (ex.: pedido sem livro escolhido). */
+.confirm-button:disabled{
+    background-color: var(--azul-300);
+    cursor: not-allowed;
+}
+
+/* Botão secundário: contorno azul e fundo branco, para ações
+   menos importantes (voltar, imprimir, terminar sessão). Funciona
+   em <button> e em <a>. */
+.botao-secundario{
+    display: block;
+    box-sizing: border-box;
+    background-color: var(--branco);
+    color: var(--azul-600);
+    border: 1px solid var(--azul-600);
+    border-radius: 8px;
+    font-size: 15px;
+    padding: 10px 16px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-secundario:hover{
+    background-color: var(--azul-100);
+}
+
+
+/* ==========================================================
+   CATÁLOGO E PÁGINA INICIAL
+   As pílulas e a busca agora são feitas pelo livros.js: as pílulas
+   nascem da lista de categorias, então não precisa mais de uma
+   regra de CSS para cada categoria.
+   ========================================================== */
+
+.titulo-secao{
+    margin: 4px 0 0;
+    font-size: 26px;
+    color: var(--azul-800);
+}
+
+.pesquisa{
+    margin: 10px 0;
+}
+
+.pesquisa input{
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.pilulas{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Cada pílula é um <button> com a aparência de .livro-categoria
+   (fundo azul claro, cantos bem arredondados). */
+.pilula{
+    border: none;
+    padding: 6px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pilula:hover{
+    background-color: var(--azul-300);
+}
+
+/* A pílula escolhida fica azul forte. Vem depois do hover de
+   propósito: marcada, ela não clareia ao passar o mouse. */
+.pilula.ativa{
+    background-color: var(--azul-600);
+    color: var(--branco);
+}
+
+.livro{
+    cursor: pointer;
+}
+
+.sem-resultados{
+    text-align: center;
+    color: var(--texto-suave);
+    padding: 24px 0;
+}
+
+.ver-mais{
+    width: fit-content;
+    margin: 20px auto 0;
+}
+
+
+/* ==========================================================
+   JANELA "LIVRO INDISPONÍVEL"
+   Fundo escuro cobrindo a tela (position: fixed + inset: 0) e a
+   caixa branca centralizada.
+   ========================================================== */
+
+.modal-conta{
+    position: fixed;
+    inset: 0;
+    background-color: rgba(8, 40, 73, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal-conteudo{
+    position: relative;
+    background-color: var(--branco);
+    border-radius: 10px;
+    box-shadow: var(--sombra);
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+    padding: 28px 24px 24px;
+    text-align: center;
+}
+
+.modal-conteudo h2{
+    margin: 0 0 4px;
+    font-size: 20px;
+    color: var(--azul-800);
+}
+
+.modal-conteudo h3{
+    margin: 0 0 12px;
+    color: var(--erro);
+}
+
+.modal-conteudo p{
+    margin: 0 0 8px;
+    font-size: 14px;
+}
+
+.modal-conteudo .confirm-button{
+    width: 100%;
+    margin-top: 12px;
+}
+
+.fechar-modal{
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--texto-suave);
+    cursor: pointer;
+}
+
+.fechar-modal:hover{
+    color: var(--azul-600);
+}
+
+
+/* ==========================================================
+   TELA DE PEDIDO (continuação do bloco "main.pedido")
+   O formulário é organizado em blocos: título do livro, dados do
+   leitor, período do empréstimo e botão de confirmar.
+   ========================================================== */
+
+/* Faixa de boas-vindas com o botão de terminar sessão. */
+.mensagem-boas-vindas{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 20px 0;
+    padding: 12px 16px;
+    background-color: var(--branco);
+    border-left: 4px solid var(--azul-600);
+    border-radius: 8px;
+    box-shadow: var(--sombra);
+}
+
+.mensagem-boas-vindas h2{
+    margin: 0;
+    font-size: 16px;
+    color: var(--azul-800);
+}
+
+.mensagem-boas-vindas .botao-secundario{
+    font-size: 13px;
+    padding: 6px 12px;
+}
+
+/* Nome do livro como título do formulário. */
+.titulo-form{
+    text-align: center;
+    padding: 12px 10px 0;
+}
+
+.etiqueta{
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--azul-500);
+}
+
+.titulo-livro{
+    margin: 4px 0 0;
+    font-size: 28px;
+    color: var(--azul-800);
+}
+
+/* Título de cada bloco (ocupa as duas colunas da grade). */
+.bloco-titulo{
+    grid-column: 1 / -1;
+    margin: 8px 0 0;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--azul-200);
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--azul-700);
+}
+
+/* Medidor de dias. O accent-color pinta a barra com o azul do site. */
+.periodo{
+    grid-column: 1 / -1;
+    background-color: var(--azul-50);
+    border: 1px solid var(--azul-200);
+    border-radius: 10px;
+    padding: 15px;
+    margin: auto;
+}
+
+.periodo-topo{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.dias-valor{
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--azul-600);
+}
+
+#dias{
+    width: 100%;
+    margin: 12px 0 4px;
+    accent-color: var(--azul-600);
+}
+
+.periodo-escala{
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--texto-suave);
+}
+
+.periodo-datas{
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--borda);
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.periodo-datas strong{
+    display: block;
+    font-size: 15px;
+    color: var(--azul-800);
+}
+
+/* Mensagem de aviso do formulário. */
+#mensagem{
+    margin: 0;
+    font-size: 13px;
+    color: var(--erro);
+}
+
+
+/* ---------- COMPROVATIVO (talão) ---------- */
+
+.talao-topo{
+    text-align: center;
+    padding: 16px 10px 8px;
+    border-bottom: 2px solid var(--azul-600);
+}
+
+.talao-topo h2{
+    margin: 0;
+    font-size: 22px;
+    color: var(--azul-800);
+}
+
+.talao-topo p{
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+#comprovativo .bloco-titulo{
+    margin: 16px 10px 0;
+}
+
+/* Dados em duas colunas: nome do campo à esquerda (largura fixa, para
+   os dois blocos ficarem alinhados) e valor à direita. */
+.talao-dados{
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 6px 16px;
+    margin: 12px 10px;
+}
+
+.talao-dados dt{
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.talao-dados dd{
+    margin: 0;
+    font-weight: 600;
+    color: var(--azul-800);
+    overflow-wrap: anywhere;
+}
+
+.talao-aviso{
+    margin: 16px 10px 0;
+    padding: 12px;
+    background-color: var(--ok-fundo);
+    color: var(--ok);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Botões do talão: em coluna no celular, lado a lado no computador. */
+.acoes-talao{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 16px 10px 8px;
+}
+
+.acoes-talao-dica{
+    margin: 0 10px 10px;
+    font-size: 12px;
+    text-align: center;
+    color: var(--texto-suave);
+}
+
+@media (min-width: 769px){
+    .acoes-talao{
+        flex-direction: row;
+    }
+
+    .acoes-talao .confirm-button,
+    .acoes-talao .botao-secundario{
+        flex: 1;
+    }
+}
